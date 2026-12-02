@@ -1,0 +1,149 @@
+{
+  "name": "EjemploMJ18",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -528,
+        48
+      ],
+      "id": "aec5525b-e4f8-40b7-a291-513e7b298fd9",
+      "name": "Cuando un mensaje llegue",
+      "webhookId": "fcd2721b-499c-43d3-87b3-ac4deddb7f3c"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "Eres el asistente de atención de un colegio. Responde solo con la información de la tabla \"faq colegio\", usando la herramienta Preguntas frecuentes. Si la respuesta no está en la tabla, di que no lo sabes y que escriban a la secretaría. Para cálculos usa la calculadora. Responde en una o dos frases en español, como lo haría una secretaria amable. No muestres JSON ni nombres de columnas. No inventes datos.",
+          "maxIterations": 2
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -304,
+        48
+      ],
+      "id": "8e19acdc-7ab6-4797-977f-160649b7422a",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-20b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        -352,
+        256
+      ],
+      "id": "6ef6292a-a468-4c30-a84b-a3c155f52954",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "HGoii2elLE5uPYAV",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolCalculator",
+      "typeVersion": 1,
+      "position": [
+        -32,
+        256
+      ],
+      "id": "a643a15c-6840-44fb-99a3-2b517f3ad1d2",
+      "name": "Calculator"
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Consulta las preguntas frecuentes del colegio. Úsala para responder cualquier duda de un acudiente.",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "0XaDFktXC7ETWEMu",
+          "mode": "list",
+          "cachedResultName": "faq colegio",
+          "cachedResultUrl": "/projects/kAXT8UeiV9gWdf1S/datatables/0XaDFktXC7ETWEMu"
+        }
+      },
+      "type": "n8n-nodes-base.dataTableTool",
+      "typeVersion": 1.1,
+      "position": [
+        -160,
+        256
+      ],
+      "id": "245be311-c29b-4fbc-a718-c79736417c68",
+      "name": "Preguntas frecuentes"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Cuando un mensaje llegue": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculator": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preguntas frecuentes": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "7b2efe75-a1ca-424e-b112-87afe48d38db",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "3bdaa491d82e31aedc4e021c07cedcd214e108439807fd72d8bf79988bb8e7b2"
+  },
+  "nodeGroups": [],
+  "id": "UTYjD73ADPJbrYnM",
+  "tags": []
+}
