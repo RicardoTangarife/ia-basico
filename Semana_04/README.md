@@ -5,7 +5,7 @@ Hasta ahora llamaste a un modelo desde código (Colab) y le pusiste guardrails. 
 | Sesión | Tema | Carpeta |
 | --- | --- | --- |
 | 6 | Tu primer agente en n8n: agentes, herramientas y una base de conocimiento | [`Sesion_01`](Sesion_01/) |
-| 7 | Orquestación: agentes que trabajan en equipo | _próximamente_ |
+| 7 | Orquestación: un equipo de agentes | [`Sesion_02`](Sesion_02/) |
 
 > Las carpetas se numeran dentro de la semana (`Sesion_01`, `Sesion_02`); en el calendario del curso son las sesiones 6 y 7.
 

@@ -12,6 +12,7 @@ Materiales de **Capa 2 · Inteligencia artificial · Nivel básico** (ruta de **
 | 3 | 1 (sesión 4) | Del chat a la API: system prompt y user prompt | [`Semana_03/Sesion_01`](Semana_03/Sesion_01/) |
 | 3 | 2 (sesión 5) | Guardrails: lo que hay entre tú y el modelo | [`Semana_03/Sesion_02`](Semana_03/Sesion_02/) |
 | 4 | 1 (sesión 6) | Tu primer agente en n8n: agentes, herramientas y base de conocimiento | [`Semana_04/Sesion_01`](Semana_04/Sesion_01/) |
+| 4 | 2 (sesión 7) | Orquestación: un equipo de agentes en n8n | [`Semana_04/Sesion_02`](Semana_04/Sesion_02/) |
 
 ## Cómo usar este repositorio
 1. Entra a la **semana** y **sesión** que quieres revisar.
