@@ -1,4 +1,4 @@
-# Taller 9 · El pedido que llega por correo (n8n)
+# Taller 9 · Pedidos automáticos (n8n)
 
 **La idea de hoy: la IA lee, el código calcula y una persona decide.**
 

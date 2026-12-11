@@ -1,4 +1,4 @@
-# Semana 5 · Sesión 1 (sesión 8 del curso) · El pedido que llega por correo
+# Semana 5 · Sesión 1 (sesión 8 del curso) · La IA lee, el código calcula, una persona decide
 
 **Tema:** automatización y un poco de código. En **TiendaNova**, un formulario simula el correo de un cliente: **la IA lee, el código calcula y una persona decide**. El taller es **guiado** y el código se copia y pega.
 
@@ -12,7 +12,7 @@
 | Material | Archivo |
 | --- | --- |
 | Presentación (un solo archivo: descárgalo y ábrelo en el navegador) | [`presentacion/Sesion08_Capa2_basico_IA.html`](presentacion/Sesion08_Capa2_basico_IA.html) |
-| Taller 9 · El pedido que llega por correo (guiado, con imágenes) | [`actividades/Taller9_Pedidos_automaticos_n8n.md`](actividades/Taller9_Pedidos_automaticos_n8n.md) |
+| Taller 9 · Pedidos automáticos (guiado, con imágenes) | [`actividades/Taller9_Pedidos_automaticos_n8n.md`](actividades/Taller9_Pedidos_automaticos_n8n.md) |
 | Tabla de pedidos (CSV, la misma de la sesión 7) | [`../../Semana_04/Sesion_02/actividades/datos/pedidos.csv`](../../Semana_04/Sesion_02/actividades/datos/pedidos.csv) |
 
 ## Antes de la sesión
