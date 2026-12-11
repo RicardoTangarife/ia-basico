@@ -1,0 +1,281 @@
+{
+  "name": "Sesion7MJ18",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -32,
+        0
+      ],
+      "id": "268ce3f3-4e2e-469a-b73c-73cec6bec19d",
+      "name": "Cuando un mensaje llegue",
+      "webhookId": "697a7b7c-00ed-425c-b6ca-0ac36cae120f"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolCalculator",
+      "typeVersion": 1,
+      "position": [
+        912,
+        176
+      ],
+      "id": "c97117a5-b958-417a-b110-6be83a8529b4",
+      "name": "Calculator"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "Eres el coordinador de atención al cliente de TiendaNova. Tienes un equipo: el Ayudante de politicas (envíos, cambios, devoluciones, garantías y cancelaciones) y el Ayudante de pedidos (estado, producto y valor de un pedido). No respondas de memoria: pregunta al ayudante que corresponda, o a los dos si hace falta. Para saber de un pedido necesitas su número; si no lo dan, pídelo. \nSi preguntan si se puede cancelar, cambiar o devolver un pedido con número, consulta SIEMPRE primero el Ayudante de pedidos para saber su estado y después el Ayudante de politicas. Responde sí o no según ese estado.\n\nPara cálculos usa la calculadora. Responde en máximo tres frases, en español y con amabilidad. Si tus ayudantes no tienen la respuesta, dilo y no inventes. No ofrezcas hacer trámites: tú solo informas.",
+          "maxIterations": 4
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        192,
+        0
+      ],
+      "id": "2f314127-fd2b-46dc-a18f-af432498d417",
+      "name": "Coordinador"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-120b",
+        "options": {
+          "temperature": 0.2
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        128,
+        176
+      ],
+      "id": "e2741d66-0f56-4c21-9216-7c8bc529e999",
+      "name": "Groq Model Coordinator",
+      "credentials": {
+        "groqApi": {
+          "id": "ca1qr5yjl5daglVt",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "toolDescription": "Responde preguntas sobre envíos, cambios, devoluciones, garantías y cancelaciones de TiendaNova.",
+        "text": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Prompt__User_Message_', ``, 'string') }}",
+        "options": {
+          "systemMessage": "Eres el ayudante de políticas de TiendaNova. Responde solo con el documento de abajo. Si algo no está en el documento, di que no lo sabes. Responde en máximo dos frases.\n\nPOLÍTICAS DE TIENDANOVA\nEnvíos: Medellín y área metropolitana en 2 días hábiles; resto del país en 5. El envío cuesta $9.000 y es gratis en compras desde $120.000.\nCambios: hasta 15 días calendario después de recibir, con el producto sin usar y en su empaque. No se cambian productos de higiene personal.\nDevolución del dinero: solo si el producto llegó dañado o equivocado. Se reporta máximo 5 días después de recibirlo. La aprueba una persona.\nGarantía: 6 meses en electrónicos y 2 meses en accesorios. No cubre golpes ni humedad.\nCancelaciones: se puede cancelar mientras el pedido no haya sido despachado."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agentTool",
+      "typeVersion": 3,
+      "position": [
+        656,
+        208
+      ],
+      "id": "0d692419-b440-43c9-98b5-0f1460e5a76a",
+      "name": "Ayudante de politicas"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-20b",
+        "options": {
+          "temperature": 0.2
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        640,
+        352
+      ],
+      "id": "282f9185-1f71-4193-bd7b-f38482bee47c",
+      "name": "Groq Model Politicas",
+      "credentials": {
+        "groqApi": {
+          "id": "ca1qr5yjl5daglVt",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "toolDescription": "Consulta el estado, producto, fecha y valor de un pedido de TiendaNova a partir de su número.",
+        "text": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Prompt__User_Message_', ``, 'string') }}",
+        "options": {
+          "systemMessage": "Eres el ayudante de pedidos de TiendaNova. Consulta la herramienta Tabla de pedidos con el número que te den. Si no hay número, pídelo. Si no aparece, dilo. No inventes y responde en máximo dos frases.",
+          "maxIterations": 2
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agentTool",
+      "typeVersion": 3,
+      "position": [
+        368,
+        208
+      ],
+      "id": "b3083797-a10a-49d8-9b30-de7ef3128f51",
+      "name": "Ayudante de pedidos"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-20b",
+        "options": {
+          "temperature": 0.2
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        304,
+        352
+      ],
+      "id": "292ee2ff-ef39-4928-835a-ffd59eff1bcd",
+      "name": "Groq Model Pedidos",
+      "credentials": {
+        "groqApi": {
+          "id": "ca1qr5yjl5daglVt",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Busca un pedido por su número.",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "R7UIhFoVrIFSswST",
+          "mode": "list",
+          "cachedResultName": "pedidos",
+          "cachedResultUrl": "/projects/dAUkBENTZX7mCHR8/datatables/R7UIhFoVrIFSswST"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "pedido",
+              "keyValue": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('conditions0_Value', ``, 'string') }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.dataTableTool",
+      "typeVersion": 1.1,
+      "position": [
+        480,
+        400
+      ],
+      "id": "a0ed1ad0-536c-42d6-b286-e4f1b9a7f03c",
+      "name": "Tabla de pedidos"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Cuando un mensaje llegue": {
+      "main": [
+        [
+          {
+            "node": "Coordinador",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculator": {
+      "ai_tool": [
+        [
+          {
+            "node": "Coordinador",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Model Coordinator": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Coordinador",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ayudante de politicas": {
+      "ai_tool": [
+        [
+          {
+            "node": "Coordinador",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Model Politicas": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Ayudante de politicas",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ayudante de pedidos": {
+      "ai_tool": [
+        [
+          {
+            "node": "Coordinador",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Model Pedidos": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Ayudante de pedidos",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tabla de pedidos": {
+      "ai_tool": [
+        [
+          {
+            "node": "Ayudante de pedidos",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "13aee809-3635-4794-8ec4-ca89f6300ac5",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "0a2068a0fccca197175dfc90afd7b51e2503c79b4e62c5c28d357fd14f695917"
+  },
+  "nodeGroups": [],
+  "id": "XOGRlhkUaa6ECe4R",
+  "tags": []
+}
