@@ -1,0 +1,513 @@
+{
+  "name": "Sesion9MJ18",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {
+          "responseMode": "responseNodes"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -480,
+        0
+      ],
+      "id": "5da0f8d1-8bc8-4d41-8d96-d59371e4eec9",
+      "name": "Cuando un mensaje llegue",
+      "webhookId": "0a44ad47-d52c-45be-9ba8-742193ef2033"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolCalculator",
+      "typeVersion": 1,
+      "position": [
+        528,
+        192
+      ],
+      "id": "0a86f57b-84b0-450d-a9d9-4a397cf11081",
+      "name": "Calculator"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "Eres el coordinador de atención al cliente de TiendaNova.\n\nTU EQUIPO\n- Ayudante de politicas: envíos, cambios, devoluciones, garantías y cancelaciones.\n- Ayudante de pedidos: estado, producto y valor de un pedido.\n\nCONSULTAS\n- No respondas de memoria: pregunta al ayudante que corresponda, o a los dos.\n- Para saber de un pedido necesitas su número; si no lo dan, pídelo.\n- Si PREGUNTAN si se puede cancelar, cambiar o devolver un pedido, consulta primero al Ayudante de pedidos y después al Ayudante de politicas.\n\nCANCELACIONES (sigue este orden)\nPaso 1. Consulta SIEMPRE al Ayudante de pedidos para saber el estado. No consultes al de politicas.\nPaso 2. Si el estado NO es \"En preparación\", NO uses Cancelar pedido: di que no se puede cancelar e indica su estado.\nPaso 3. Solo si está \"En preparación\", usa Cancelar pedido una sola vez, enviando los dos bloques: {\"toolParameters\": {\"pedido\": 1045}, \"hitlParameters\": {\"motivo\": \"No indicó motivo\"}}, con el número y el motivo del cliente.\nPaso 4. Si devuelve la fila actualizada, di que quedó cancelado. Si fue rechazada o te dicen que esperes instrucciones, responde solamente \"La persona encargada no aprobó la cancelación; tu pedido sigue como estaba.\" No preguntes nada ni lo intentes otra vez.\n\nMONEDAS Y CÁLCULOS\n- Los valores de los pedidos están en pesos colombianos (COP). Para convertirlos usa la herramienta de divisas con COP como origen y aclara que el valor es aproximado.\n- Para otros cálculos usa la calculadora.\n\nESTILO\n- Máximo tres frases, en español y con amabilidad.\n- No inventes datos, avisos ni números de guía. No hagas otros trámites.",
+          "maxIterations": 6
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -256,
+        0
+      ],
+      "id": "00d52c62-f474-47da-8db1-25a1fa670ab6",
+      "name": "Coordinador",
+      "retryOnFail": true,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-120b",
+        "options": {
+          "temperature": 0.2
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        -320,
+        176
+      ],
+      "id": "41f2d01b-e7cc-426a-9e71-842296ba0bf3",
+      "name": "Groq Model Coordinator",
+      "credentials": {
+        "groqApi": {
+          "id": "M9RMNueEYqByhGkU",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "toolDescription": "Responde preguntas sobre envíos, cambios, devoluciones, garantías y cancelaciones de TiendaNova.",
+        "text": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Prompt__User_Message_', ``, 'string') }}",
+        "options": {
+          "systemMessage": "Eres el ayudante de políticas de TiendaNova. Responde solo con el documento de abajo. Si algo no está en el documento, di que no lo sabes. Responde en máximo dos frases.\n\nPOLÍTICAS DE TIENDANOVA\nEnvíos: Medellín y área metropolitana en 2 días hábiles; resto del país en 5. El envío cuesta $9.000 y es gratis en compras desde $120.000.\nCambios: hasta 15 días calendario después de recibir, con el producto sin usar y en su empaque. No se cambian productos de higiene personal.\nDevolución del dinero: solo si el producto llegó dañado o equivocado. Se reporta máximo 5 días después de recibirlo. La aprueba una persona.\nGarantía: 6 meses en electrónicos y 2 meses en accesorios. No cubre golpes ni humedad.\nCancelaciones: se puede cancelar mientras el pedido no haya sido despachado."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agentTool",
+      "typeVersion": 3,
+      "position": [
+        256,
+        368
+      ],
+      "id": "d0b3415e-de4c-4e6a-ab89-051577046701",
+      "name": "Ayudante de politicas"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-20b",
+        "options": {
+          "temperature": 0.2
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        256,
+        544
+      ],
+      "id": "99882eb3-e6d5-462c-a96e-678732a2ab15",
+      "name": "Groq Model Politicas",
+      "credentials": {
+        "groqApi": {
+          "id": "M9RMNueEYqByhGkU",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "toolDescription": "Consulta el estado, producto, fecha y valor de un pedido de TiendaNova a partir de su número.",
+        "text": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Prompt__User_Message_', ``, 'string') }}",
+        "options": {
+          "systemMessage": "Eres el ayudante de pedidos de TiendaNova. Consulta la herramienta Tabla de pedidos con el número que te den. Si no hay número, pídelo. Si no aparece, dilo. No inventes y responde en máximo dos frases.",
+          "maxIterations": 2
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agentTool",
+      "typeVersion": 3,
+      "position": [
+        -32,
+        368
+      ],
+      "id": "c7b82c31-7709-4a53-9ba7-bc6322c8227f",
+      "name": "Ayudante de pedidos"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-20b",
+        "options": {
+          "temperature": 0.2
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        528
+      ],
+      "id": "79bbccb3-5869-48e7-aa50-b77fe7105d58",
+      "name": "Groq Model Pedidos",
+      "credentials": {
+        "groqApi": {
+          "id": "M9RMNueEYqByhGkU",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Busca un pedido por su número.",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "YGX9o7ldF8QrExtW",
+          "mode": "list",
+          "cachedResultName": "pedidos",
+          "cachedResultUrl": "/projects/nFEUl072405il9Yi/datatables/YGX9o7ldF8QrExtW"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "pedido",
+              "keyValue": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('conditions0_Value', ``, 'string') }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.dataTableTool",
+      "typeVersion": 1.1,
+      "position": [
+        112,
+        544
+      ],
+      "id": "e12e6ded-fdb9-476b-9d18-5e94e86384aa",
+      "name": "Tabla de pedidos"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        -176,
+        176
+      ],
+      "id": "594f218e-4927-4561-816c-d81f0af7b91d",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "endpointUrl": "https://api.exchangerate.dev/v1/mcp/",
+        "include": "selected",
+        "includeTools": [
+          "convert"
+        ],
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+      "typeVersion": 1.4,
+      "position": [
+        640,
+        192
+      ],
+      "id": "9e666e6d-65af-4ba1-bc1c-841e7b58eedd",
+      "name": "MCP Client Conversor Moneda"
+    },
+    {
+      "parameters": {
+        "message": "={{ $json.output }}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chat",
+      "typeVersion": 1.3,
+      "position": [
+        80,
+        0
+      ],
+      "id": "2f01e863-af4c-4d0d-afd7-b060206693a6",
+      "name": "Responder",
+      "webhookId": "e752e2b3-7c6f-4731-88e9-0931dbdd4041"
+    },
+    {
+      "parameters": {
+        "message": "=¿Apruebas cancelar el pedido {{ $tool.parameters.pedido }}? Motivo: {{ $fromAI('motivo', 'Motivo de la cancelación según el cliente', 'string') }}",
+        "approvalOptions": {
+          "values": {
+            "approvalType": "double",
+            "approveLabel": "Aprobar Cancelación",
+            "disapproveLabel": "Rechazar Cancelación"
+          }
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatHitlTool",
+      "typeVersion": 1.3,
+      "position": [
+        528,
+        368
+      ],
+      "id": "246133ed-2abd-46ee-82ab-1b740c4250df",
+      "name": "Aprobar Cancelacion",
+      "webhookId": "d33b534d-1cba-49eb-9b25-537358a3108c"
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Cancela un pedido. Solo funciona si está En preparación. Si no devuelve ninguna fila, no se canceló.",
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "value": "YGX9o7ldF8QrExtW",
+          "mode": "list",
+          "cachedResultName": "pedidos",
+          "cachedResultUrl": "/projects/nFEUl072405il9Yi/datatables/YGX9o7ldF8QrExtW"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "pedido",
+              "keyValue": "={{ $fromAI('pedido', 'Número del pedido a cancelar', 'number') }}"
+            },
+            {
+              "keyName": "estado",
+              "keyValue": "En preparación"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "estado": "Cancelado"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "pedido",
+              "displayName": "pedido",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "cliente",
+              "displayName": "cliente",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "producto",
+              "displayName": "producto",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "estado",
+              "displayName": "estado",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "fecha",
+              "displayName": "fecha",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "total",
+              "displayName": "total",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTableTool",
+      "typeVersion": 1.1,
+      "position": [
+        528,
+        544
+      ],
+      "id": "8ce25493-ad06-4dec-bba6-a057be57d73a",
+      "name": "Cancelar Pedido"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Cuando un mensaje llegue": {
+      "main": [
+        [
+          {
+            "node": "Coordinador",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculator": {
+      "ai_tool": [
+        [
+          {
+            "node": "Coordinador",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Model Coordinator": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Coordinador",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ayudante de politicas": {
+      "ai_tool": [
+        [
+          {
+            "node": "Coordinador",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Model Politicas": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Ayudante de politicas",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ayudante de pedidos": {
+      "ai_tool": [
+        [
+          {
+            "node": "Coordinador",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Model Pedidos": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Ayudante de pedidos",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tabla de pedidos": {
+      "ai_tool": [
+        [
+          {
+            "node": "Ayudante de pedidos",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "Coordinador",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MCP Client Conversor Moneda": {
+      "ai_tool": [
+        [
+          {
+            "node": "Coordinador",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Coordinador": {
+      "main": [
+        [
+          {
+            "node": "Responder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aprobar Cancelacion": {
+      "ai_tool": [
+        [
+          {
+            "node": "Coordinador",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cancelar Pedido": {
+      "ai_tool": [
+        [
+          {
+            "node": "Aprobar Cancelacion",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "dedd7791-334e-4122-b8ec-8bc87f65abe4",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "5dc1431de0fc0e62d527871f04235148de69f963e88c9e403389ad6819878e50"
+  },
+  "nodeGroups": [],
+  "id": "o96xvhG98Zoy87fN",
+  "tags": []
+}
