@@ -224,6 +224,7 @@ Algunas ideas, solo como punto de partida:
 - Cambia el caso: otra tienda, otro negocio, otra tabla, con la misma estructura de flujo.
 - Explora los nodos de las categorías **AI**, **Flow**, **Core** y **Human review** del menú **+**, y prueba uno que no hayamos usado.
 - Agrega una pausa o una aprobación antes de guardar el resumen.
+- Saca el **chat de la sesión 9 de cara al cliente**: mira el apartado «Extra» de abajo.
 
 Al terminar, responde estas cinco preguntas, en pocas líneas:
 
@@ -232,6 +233,48 @@ Al terminar, responde estas cinco preguntas, en pocas líneas:
 3. ¿Con qué tres casos lo probé?
 4. ¿Qué falló, o qué riesgo vi?
 5. ¿Qué haría después?
+
+## Extra · Tu chat de cara al cliente (opcional)
+
+Hasta ahora el chat de la sesión 9 solo vivía **dentro de n8n**. Un cliente real no entra al editor: abre una dirección web o una página de la tienda. Aquí lo sacas de dos formas. Haz la **opción A**; la **B** es para quien quiera ir más lejos.
+
+Usa una **copia** de tu flujo de la sesión 9 (**⋯ → Duplicate**). Si tu flujo aprueba pedidos **dentro del chat**, cambia esa aprobación por correo, porque si no el cliente se aprobaría a sí mismo.
+
+### Opción A · Chat con dirección propia (Hosted Chat)
+
+1. Abre el nodo **When chat message received**.
+2. Activa **Make Chat Publicly Available**.
+3. En **Mode** deja **Hosted Chat** y en **Authentication** deja **None**.
+4. En **Initial Message(s)** escribe un saludo, por ejemplo: `Hola, soy el asistente de TiendaNova!`.
+5. Si en la ventana de prueba sale el error `"Response Mode" in the chat trigger node must be set to "Using Response Nodes"`, es porque tu flujo tiene un nodo **Chat (Send message)**. En **Options** pulsa **Add Field → Response Mode** y elige **Using Response Nodes**.
+6. Pulsa **Publish**. Sin publicar, la dirección no responde.
+7. Copia la **Chat URL**, ábrela en una **ventana de incógnito** o en tu celular y conversa como si fueras un cliente.
+8. En **Executions** verás cada conversación como una ejecución. Al terminar, **Unpublish**: un chat público sigue gastando tokens mientras esté publicado.
+
+![El nodo When chat message received con Hosted Chat y Response Mode](img/extra_A1_nodo_hosted.png)
+
+![El chat alojado, abierto en el navegador](img/extra_A2_chat_alojado.png)
+
+> Quien tenga la dirección puede usar tu chat y gastar tu cuota de Groq. Para una demostración está bien; para algo real se pone **Basic Auth** o un canal controlado.
+>
+> **Si usas Codespaces:** el puerto 5678 debe estar en **Public** (pestaña **Ports**) y la dirección dura mientras el Codespace esté encendido.
+
+### Opción B · Chat dentro de una página web (widget)
+
+1. En el nodo **When chat message received** cambia **Mode** a **Embedded Chat**. Deja **Make Chat Publicly Available** activado y **Authentication** en **None**.
+2. Pulsa **Publish** y copia la **Chat URL** (la que termina en `/chat`).
+3. Descarga [chat_tiendanova.html](chat_tiendanova.html) y ábrelo con un editor de texto.
+4. Reemplaza `PEGA_AQUI_LA_URL_DEL_CHAT` por tu Chat URL. Conserva las comillas.
+5. Haz doble clic en el archivo para abrirlo en el navegador (necesitas internet). Abajo a la derecha aparece el botón del chat. Ábrelo y escribe.
+6. Cambia el saludo, el título y los textos en el mismo archivo y vuelve a cargar la página.
+
+![El nodo en modo Embedded Chat](img/extra_B1_nodo_embedded.png)
+
+![La página de TiendaNova con el chat incrustado](img/extra_B2_widget.png)
+
+> En el modo **Embedded Chat** el saludo lo define la página (`initialMessages`), no el nodo.
+>
+> Cualquier página puede llevar este chat: se pega el mismo bloque `<script>`. Si algún día lo alojas en un sitio web, pon el dominio en **Allowed Origins (CORS)** del nodo en vez de `*`.
 
 ## Si algo falla
 
@@ -243,3 +286,5 @@ Al terminar, responde estas cinco preguntas, en pocas líneas:
 | El resumen copia la lista de pedidos | Revisa el mensaje System (Paso 6) |
 | Error de límite de Groq (rate limit) | Espera un minuto y vuelve a ejecutar |
 | El flujo no corre solo | Debe estar **Published**; el Schedule Trigger solo se activa al publicar |
+| Extra: el chat dice `"Response Mode"... "Using Response Nodes"` | En el Chat Trigger: **Options → Add Field → Response Mode → Using Response Nodes** |
+| Extra: el widget no aparece o no responde | Que hayas pegado la Chat URL con comillas, que el flujo esté **Published** y que tengas internet |

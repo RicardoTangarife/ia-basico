@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TiendaNova</title>
+  <!-- Estilos del chat (los pone n8n, no hay que instalar nada) -->
+  <link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet">
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 40px; color: #222; }
+    h1 { margin-top: 0; }
+  </style>
+</head>
+<body>
+  <h1>TiendaNova</h1>
+  <p>Tu tienda en línea. Abajo a la derecha está el chat: escríbenos.</p>
+
+  <script type="module">
+    import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
+
+    createChat({
+      // 1) PEGA AQUÍ la URL del chat (Production URL) de tu nodo "When chat message received"
+      webhookUrl: 'PEGA_AQUI_LA_URL_DEL_CHAT',
+
+      // 2) Textos de la ventana
+      initialMessages: ['Hola, soy el asistente de TiendaNova.', '¿En qué te ayudo?'],
+      i18n: {
+        en: {
+          title: 'TiendaNova',
+          subtitle: 'Escríbenos tu consulta',
+          footer: '',
+          getStarted: 'Nueva conversación',
+          inputPlaceholder: 'Escribe tu mensaje...',
+        },
+      },
+    });
+  </script>
+</body>
+</html>
